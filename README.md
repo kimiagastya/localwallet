@@ -1,50 +1,97 @@
-# Welcome to your Expo app 👋
+# LocalWallet
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplikasi pencatat keuangan pribadi yang 100% offline. Semua data tersimpan aman di perangkat Anda.
 
-## Get started
+## Fitur
 
-1. Install dependencies
+- **Dashboard** - Lihat total saldo, ringkasan bulanan, dan transaksi terbaru
+- **Pencatatan Cepat** - Tambah transaksi pemasukan/pengeluaran dengan mudah
+- **Kategori** - Kategori default + custom dengan icon dan warna
+- **Statistik** - Pie chart pengeluaran per kategori
+- **Backup/Restore** - Export dan import data dalam format JSON
+- **Mode Gelap** - Support light dan dark mode
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+- React Native (Expo)
+- TypeScript
+- expo-sqlite (database lokal)
+- expo-router (navigation)
+- victory-native (charts)
+- React Context (state management)
 
-   ```bash
-   npx expo start
-   ```
+## Struktur Project
 
-In the output, you'll find options to open the app in a
+```
+app/                    # Screens (Expo Router)
+├── (tabs)/             # Tab screens (Home, Stats, Settings)
+├── add-transaction.tsx # Modal tambah transaksi
+├── transaction/[id].tsx # Edit transaksi
+└── categories.tsx      # Kelola kategori
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+components/             # Reusable components
+├── dashboard/          # Dashboard components
+├── transaction/        # Transaction form components
+├── stats/              # Chart components
+└── ui/                 # Generic UI components
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+contexts/               # React Context providers
+database/               # SQLite operations
+types/                  # TypeScript interfaces
+utils/                  # Utility functions
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Menjalankan Aplikasi
 
-## Learn more
+```bash
+# Install dependencies
+npm install
 
-To learn more about developing your project with Expo, look at the following resources:
+# Start Expo dev server
+npm start
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+# Run on Android
+npm run android
+```
 
-## Join the community
+## Database Schema
 
-Join our community of developers creating universal apps.
+### Categories
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INTEGER | Primary key |
+| name | TEXT | Nama kategori |
+| icon | TEXT | Nama icon |
+| color | TEXT | Warna hex |
+| type | TEXT | 'income' / 'expense' |
+| is_default | INTEGER | Kategori default (1/0) |
+| created_at | TEXT | Timestamp |
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Transactions
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INTEGER | Primary key |
+| amount | REAL | Jumlah transaksi |
+| type | TEXT | 'income' / 'expense' |
+| category_id | INTEGER | Foreign key ke categories |
+| date | TEXT | Tanggal transaksi |
+| note | TEXT | Catatan (optional) |
+| created_at | TEXT | Timestamp |
+
+## Backup & Restore
+
+Data dapat diexport ke file JSON dan diimport kembali melalui menu Settings.
+
+Format backup:
+```json
+{
+  "version": "1.0",
+  "exported_at": "2024-01-01T00:00:00.000Z",
+  "categories": [...],
+  "transactions": [...]
+}
+```
+
+## License
+
+MIT
